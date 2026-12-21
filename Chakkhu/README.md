@@ -138,6 +138,38 @@ characters, so any text can be written).
 
 ## Use it
 
+### Local and deployment model loading
+
+The repository's application loader is in `code/model_loader.py`. It keeps model
+source resolution separate from OCR application code and defaults to the existing
+local checkpoint:
+
+```bash
+# Windows PowerShell
+$env:CHAKKHU_MODEL_PATH="C:\path\to\Khmer-Handwriting-OCR\Chakkhu\checkpoints\best_chakkhu_model.pt"
+python -m Chakkhu.code.inference
+```
+
+`CHAKKHU_MODEL_PATH` may point to a `.pt` checkpoint, a `.safetensors` file, or
+a local directory containing either `model.safetensors` or a `.pt` checkpoint.
+Without `CHAKKHU_MODEL_PATH`, the loader uses
+`Chakkhu/checkpoints/best_chakkhu_model.pt`.
+
+For deployment, Hub loading is opt-in and does not require a repository to exist
+for local development:
+
+```text
+CHAKKHU_HF_REPO_ID=owner/repository
+CHAKKHU_HF_REVISION=main              # optional
+CHAKKHU_HF_CHECKPOINT_FILENAME=best_chakkhu_model.pt # optional
+CHAKKHU_HF_CACHE_DIR=/optional/cache  # optional
+```
+
+When `CHAKKHU_HF_REPO_ID` is set, `huggingface_hub.snapshot_download` downloads
+the configured checkpoint and required `config.json`/`tokenizer.json` assets.
+Set `CHAKKHU_MODEL_PATH` to use a local source instead; a local path takes
+precedence over Hub configuration.
+
 ```bash
 pip install torch pillow safetensors huggingface_hub rapidfuzz
 ```
