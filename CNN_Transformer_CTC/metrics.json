@@ -1,0 +1,160 @@
+{
+  "class_validation": {
+    "cer": 0.13548185231539425,
+    "wer_whitespace": 0.6865079365079365,
+    "exact_match": 0.12886597938144329,
+    "reference_chars": 6392,
+    "edit_errors": 866,
+    "samples": 194
+  },
+  "decoder_calibration": {
+    "greedy": {
+      "cer": 0.15785356695869837,
+      "wer_whitespace": 0.7619047619047619,
+      "exact_match": 0.08762886597938144,
+      "reference_chars": 6392,
+      "edit_errors": 1009,
+      "samples": 194
+    },
+    "beam_lm": {
+      "cer": 0.1359511889862328,
+      "wer_whitespace": 0.6865079365079365,
+      "exact_match": 0.12886597938144329,
+      "reference_chars": 6392,
+      "edit_errors": 869,
+      "samples": 194
+    },
+    "beam_lm_contrast_tta": {
+      "cer": 0.13548185231539425,
+      "wer_whitespace": 0.6865079365079365,
+      "exact_match": 0.12886597938144329,
+      "reference_chars": 6392,
+      "edit_errors": 866,
+      "samples": 194
+    }
+  },
+  "selected": "beam_lm_contrast_tta",
+  "best_epoch": 29,
+  "completed_epochs": 38,
+  "training_pool": {
+    "public_synthetic": 40000,
+    "rendered_synthetic": 20000,
+    "capstone": 3913,
+    "soyvitou": 3370,
+    "thareah": 2268,
+    "class": 1606
+  },
+  "public_text_count": 39938,
+  "vocabulary_size": 1001,
+  "cluster_tokens": 800,
+  "source_retrieval": {
+    "thareah": {
+      "source": "Thareah/khmer-handwriting",
+      "rows": 2311,
+      "expected_rows": 2311,
+      "status": "available",
+      "split": "train",
+      "license": "MIT (dataset card)"
+    },
+    "soyvitou": {
+      "source": "SoyVitou/khmer-handwritten-dataset-4.2k",
+      "rows": 4202,
+      "expected_rows": 4202,
+      "status": "available",
+      "split": "train",
+      "license": "MIT (dataset card)"
+    },
+    "capstone": {
+      "source": "https://github.com/LaySopanha/Khmer-Handwritten-Dataset.git",
+      "rows": 3915,
+      "status": "metadata available; validate images individually"
+    },
+    "public_synthetic": {
+      "source": "SoyVitou/KhmerSynthetic1M",
+      "fallback": "KimkosalYon/khmer-ocr-200k-siemreap-arial",
+      "license": {
+        "primary": "Apache-2.0 (dataset card)",
+        "fallback": "MIT (dataset card)"
+      },
+      "split": "train",
+      "accepted": 40000,
+      "accepted_by_repository": {
+        "SoyVitou/KhmerSynthetic1M": 38921,
+        "KimkosalYon/khmer-ocr-200k-siemreap-arial": 1079
+      },
+      "rejected": {},
+      "status": "available"
+    },
+    "rendered_synthetic": {
+      "accepted": 20000,
+      "fonts": [
+        "fasthand",
+        "freehand",
+        "khmer",
+        "siemreap",
+        "battambang",
+        "content",
+        "suwannaphum"
+      ],
+      "font_license": "SIL Open Font License (Google Fonts)",
+      "status": "available"
+    }
+  },
+  "initialization": {
+    "type": "ImageNet_ResNet18_CNN",
+    "transformer_and_ctc": "fresh random weights"
+  },
+  "training_parameters": {
+    "epochs": 42,
+    "min_epochs": 28,
+    "patience": 9,
+    "cnn_lr": 8e-05,
+    "head_lr": 0.0003,
+    "weight_decay": 0.0005,
+    "ema_decay": 0.995,
+    "max_batch": 18,
+    "pixel_budget": 675840,
+    "attention_budget": 663552,
+    "public_count": 40000,
+    "public_scan_limit": 65000,
+    "render_count": 20000,
+    "cluster_min_count": 30,
+    "max_clusters": 800,
+    "seed": 42
+  },
+  "phases": [
+    {
+      "name": "mixed_warmup",
+      "end": 8,
+      "class_draws": 1500,
+      "external_draws": 2700,
+      "synthetic_draws": 7800
+    },
+    {
+      "name": "real_dominant",
+      "end": 28,
+      "class_draws": 2600,
+      "external_draws": 7000,
+      "synthetic_draws": 2400
+    },
+    {
+      "name": "target_focused",
+      "end": 42,
+      "class_draws": 3000,
+      "external_draws": 8400,
+      "synthetic_draws": 600
+    }
+  ],
+  "training_signature": "f5303a1d0b895ae01c614fe1a82546a84827aa1f9be2bc3f1bd45ab2e2cf36d7",
+  "parameter_count": 13440105,
+  "test_status": "evaluated once",
+  "official_test": {
+    "cer": 0.17141665508132908,
+    "wer_whitespace": 0.7938342967244701,
+    "exact_match": 0.1152073732718894,
+    "reference_chars": 7193,
+    "edit_errors": 1233,
+    "samples": 217
+  },
+  "test_model_lock": "5740d976ad9d4f11a454a5bb27cdaa591e220f8a7a4a0b51fbca5826efa33f4d"
+}

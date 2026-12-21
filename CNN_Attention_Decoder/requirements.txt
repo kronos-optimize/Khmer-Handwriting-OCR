@@ -1,0 +1,14 @@
+# Core (needed by the notebooks and by the demo)
+torch
+torchvision
+numpy
+pillow
+
+# Notebooks only (data loading, metrics, plots)
+pandas
+rapidfuzz
+matplotlib
+tqdm
+
+# Baseline comparison in evaluation.ipynb
+netra-ocr[cpu]

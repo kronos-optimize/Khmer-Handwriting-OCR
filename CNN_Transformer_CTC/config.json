@@ -1,0 +1,24 @@
+{
+  "architecture": "multiscale_resnet18_transformer_ctc",
+  "height": 80,
+  "max_width": 3072,
+  "vertical_bins": 5,
+  "d_model": 192,
+  "heads": 6,
+  "layers": 4,
+  "ff": 768,
+  "dropout": 0.2,
+  "blank_id": 0,
+  "decoder": "beam_lm",
+  "beam_width": 12,
+  "beam_topk": 12,
+  "lm_alpha": 0.12,
+  "lm_bonus": 0.22,
+  "tta": true,
+  "preprocessing_version": "full_line_margin_v1",
+  "initialization": {
+    "type": "ImageNet_ResNet18_CNN",
+    "transformer_and_ctc": "fresh random weights"
+  },
+  "tokenization": "hybrid_khmer_orthographic_cluster"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "CRNN + CTC",
+  "experiment": "Experiment A",
+  "test_samples": 217,
+  "overall_CER": 0.271236,
+  "overall_WER": 0.924855,
+  "khmer_CER": 0.271094,
+  "mixed_CER": 0.285714,
+  "latin_samples": 0,
+  "best_epoch": 31,
+  "validation_CER": 0.220901
+}
