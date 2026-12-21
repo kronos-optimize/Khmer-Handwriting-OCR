@@ -2,6 +2,8 @@
 Repository for Khmer handwriting OCR research with four selectable line-recognition
 implementations and a Gradio page demo.
 
+Video demo: https://drive.google.com/file/d/1k1Md1gf7WFc8bDqJUfS-LCxdDetmQSet/view?usp=sharing
+
 ## Members and Models:
 
 - Chum Phalla: `Chakkhu/`: Chakkhu fine-tuned checkpoint and source.
