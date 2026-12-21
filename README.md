@@ -1,14 +1,13 @@
 # Khmer Handwriting OCR
-
 Repository for Khmer handwriting OCR research with four selectable line-recognition
 implementations and a Gradio page demo.
 
-## Models
+## Members and Models:
 
-- `Chakkhu/`: Chakkhu fine-tuned checkpoint and source.
-- `CNN_Attention_Decoder/`: CNN + attention decoder.
-- `CNN_Transformer_CTC/`: CNN + Transformer + CTC.
-- `CRNN_CTC/`: CRNN + CTC.
+- Chum Phalla: `Chakkhu/`: Chakkhu fine-tuned checkpoint and source.
+- Soeun Sokchetra: `CNN_Attention_Decoder/`: CNN + attention decoder.
+- Khy Pichsereyvathanak: `CNN_Transformer_CTC/`: CNN + Transformer + CTC.
+- Tang Techleng: `CRNN_CTC/`: CRNN + CTC.
 - `demo/`: shared line detector, model adapters, and Gradio interface.
 
 ## Windows setup
