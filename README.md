@@ -1,4 +1,6 @@
 # Khmer Handwriting OCR
+Hugging Face of all 4 models: https://huggingface.co/kronos-optimize/khmer-ocr/tree/main
+
 Repository for Khmer handwriting OCR research with four selectable line-recognition
 implementations and a Gradio page demo.
 
